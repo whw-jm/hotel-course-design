@@ -2,7 +2,7 @@
 #include "hotel.h"
 #include "ui.h"
 #include <stdlib.h>
-int main(void){
+int main(){
     ui_init_console();
     if (hotel_init() != 0) {
         return 1;
