@@ -1,10 +1,8 @@
 #include "fileio.h"
 #include "hotel.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #ifdef _WIN32
 #include <direct.h>
 #define MAKE_DIR(p) _mkdir(p)
@@ -12,11 +10,8 @@
 #include <sys/stat.h>
 #define MAKE_DIR(p) mkdir(p, 0755)
 #endif
-
-static int create_file(const char *path, const char *head)
-{
+static int create_file(const char *path, const char *head){
     FILE *fp = fopen(path, "w");
-
     if (fp == NULL) {
         return -1;
     }
@@ -25,16 +20,12 @@ static int create_file(const char *path, const char *head)
     return 0;
 }
 
-static void cut_line(char *s)
-{
+static void cut_line(char *s){
     s[strcspn(s, "\r\n")] = '\0';
 }
-
-static int load_rooms(void)
-{
+static int load_rooms(void){
     FILE *fp = fopen(DATA_DIR "/rooms.txt", "r");
     char line[256];
-
     if (fp == NULL) {
         return create_file(DATA_DIR "/rooms.txt", "# HOTEL_ROOM_DATA v1");
     }
