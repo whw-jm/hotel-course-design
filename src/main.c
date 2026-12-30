@@ -1,11 +1,8 @@
 #include "fileio.h"
 #include "hotel.h"
 #include "ui.h"
-
 #include <stdlib.h>
-
-int main(void)
-{
+int main(void){
     ui_init_console();
     if (hotel_init() != 0) {
         return 1;
