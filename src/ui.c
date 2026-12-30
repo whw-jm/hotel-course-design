@@ -1,15 +1,12 @@
 #include "ui.h"
 #include "fileio.h"
 #include "hotel.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #ifdef _WIN32
 #include <windows.h>
 #endif
-
 void ui_init_console(void)
 {
 #ifdef _WIN32
@@ -18,8 +15,7 @@ void ui_init_console(void)
 #endif
 }
 
-static int input_int(const char *p, int lo, int hi)
-{
+static int input_int(const char *p, int lo, int hi){
     int x;
 
     for (;;) {
@@ -34,8 +30,7 @@ static int input_int(const char *p, int lo, int hi)
     }
 }
 
-static void input_str(const char *p, const char *fmt, char *buf)
-{
+static void input_str(const char *p, const char *fmt, char *buf){
     printf("%s", p);
     if (scanf(fmt, buf) != 1) {
         exit(0);
@@ -58,8 +53,7 @@ static double input_double(const char *p)
     }
 }
 
-static void input_date(const char *p, char *buf)
-{
+static void input_date(const char *p, char *buf){
     for (;;) {
         input_str(p, "%10s", buf);
         if (is_valid_date(buf)) {
@@ -69,8 +63,7 @@ static void input_date(const char *p, char *buf)
     }
 }
 
-static void input_opt_date(const char *p, char *buf)
-{
+static void input_opt_date(const char *p, char *buf){
     for (;;) {
         input_str(p, "%10s", buf);
         if (strcmp(buf, "*") == 0 || is_valid_date(buf)) {
@@ -80,8 +73,7 @@ static void input_opt_date(const char *p, char *buf)
     }
 }
 
-static void room_menu(void)
-{
+static void room_menu(void){
     int c;
 
     for (;;) {
@@ -268,17 +260,22 @@ void ui_run(void)
         if (c == 1) {
             room_menu();
             fileio_save();
-        } else if (c == 2) {
+        } 
+        else if (c == 2) {
             customer_menu();
             fileio_save();
-        } else if (c == 3) {
+        }
+        else if (c == 3) {
             stay_menu();
             fileio_save();
-        } else if (c == 4) {
+        } 
+        else if (c == 4) {
             query_menu();
-        } else if (c == 5) {
+        } 
+        else if (c == 5) {
             stats_menu();
-        } else {
+        }
+        else {
             hotel_list_customers();
         }
     }
