@@ -1,11 +1,9 @@
 #include "hotel.h"
-
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-
 Room g_rooms[MAX_ROOMS];
 int g_roomCount = 0;
 Customer *g_customers = NULL;
